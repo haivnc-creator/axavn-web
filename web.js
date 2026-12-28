@@ -3,8 +3,6 @@ const D=document,$=(s,g=D)=>g.querySelector(s),$$=(s,g=D)=>[...g.querySelectorAl
 D.documentElement.classList.add('js');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ra');o.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});const ng=D.documentElement.classList.contains('lat')&&innerWidth<=600;$$('main section:not(.dau,.bia,.dct)>*'+(ng?'':',.luoi>*')).forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.9){e.classList.add('an');o.observe(e)}})}
 const mn=$('header details');mn.addEventListener('click',e=>{if(e.target===mn||e.target.closest('a'))mn.open=false});mn.addEventListener('toggle',()=>D.body.classList.toggle('mo',mn.open));
-// dien thoai: vuot xuong thi an thanh tren cung, vuot len thi hien lai (.giau trong kieu.css)
-{const g=D.documentElement;let y0=scrollY;addEventListener('scroll',()=>{const y=Math.max(0,Math.min(scrollY,g.scrollHeight-innerHeight)),d=y-y0;if(y<90||mn.open)g.classList.remove('giau');else if(Math.abs(d)<8)return;else g.classList.toggle('giau',d>0);y0=y},{passive:true})}
 addEventListener('keydown',e=>{if(e.key==='Escape'){mn.open=false;if(D.activeElement.closest('header nav'))D.activeElement.blur()}});
 const tb=$('.tab [aria-current]');if(tb)tb.parentNode.scrollLeft=tb.offsetLeft-tb.parentNode.offsetLeft-24;
 const da=$('.dau');
