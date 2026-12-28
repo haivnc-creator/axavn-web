@@ -17,7 +17,11 @@ const nut=$$('.loc button');
 function loc(n){nut.forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));$$('.luoi .ct').forEach(c=>c.hidden=n!==''&&c.dataset.n!==n)}
 nut.forEach(b=>b.onclick=()=>loc(b.dataset.n));
 if(nut.length){const h=()=>{const m=/^#n(\d)$/.exec(location.hash);if(m)loc(m[1])};h();addEventListener('hashchange',h)}
+// dot tuyen dung het han nop thi tu an
+const hnay=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});$$('[data-han]').forEach(e=>{if(hnay>e.dataset.han)e.remove()});
+if($('.het')&&!$('.dot'))$('.het').hidden=false;
 const f=$('form.hn');
+if(!f)$$('a[href="#nop"]').forEach(e=>e.remove());
 if(f){const hs=f.matches('.hs'),nut=$('button[type=submit]',f),chu=nut.textContent,tep=[];
 const bao=(t,ok)=>{const p=$('.hl',f);p.textContent=t;p.classList.toggle('ok',!!ok)};
 const goi=()=>$('.cuoi .hot').textContent;
@@ -42,8 +46,8 @@ try{const d=new FormData(f);let body;
 if(hs)body=JSON.stringify({...Object.fromEntries(['web','ten','sdt','email','vt'].map(k=>[k,d.get(k)||''])),tep:await Promise.all(tep.map(doc))});
 else{d.set('nhan',(d.get('nhan')+'\n\n(Khách gửi từ trang axavn.com)').trim());body=new URLSearchParams(d)}
 const r=await fetch(f.dataset.gui,{method:'POST',body,signal:AbortSignal.timeout(hs?120000:25000)});if(!(await r.json()).ok)throw 0;
-f.reset();bao(hs?'Đã nhận hồ sơ. AXAVN sẽ liên hệ lại với bạn.':'Đã nhận lời nhắn. AXAVN sẽ liên hệ lại với Quý vị.',1)}
-catch{bao(hs?'Chưa gửi được. Bạn thử lại, hoặc gửi qua email tuyendung@axavn.com.':'Chưa gửi được. Quý vị thử lại, hoặc gọi '+goi()+'.')}
+f.reset();bao(f.dataset.xong,1)}
+catch{bao(hs?'Chưa gửi được. Bạn thử lại, hoặc gửi qua email '+$('.nop a[href^=mailto]').textContent+'.':'Chưa gửi được. Quý vị thử lại, hoặc gọi '+goi()+'.')}
 nut.disabled=false;nut.textContent=chu}}
 // dien thoai: phan dai hon man hinh co them diem dung o cuoi (.cao), vuot nhanh khong bo sot noi dung
 if(document.documentElement.classList.contains('lat')){const P=[...document.querySelectorAll('main>section')],r=new ResizeObserver(()=>P.forEach(e=>{const n=e.nextElementSibling,t=e.previousElementSibling?.matches('.bia,.tab')?e.offsetTop-66:0;e.classList.toggle('cao',!e.matches('.bia,.dau,.da3')&&!n?.matches('.da3,.so')&&e.offsetHeight+t>screen.height*.98)}));P.forEach(e=>r.observe(e))}
