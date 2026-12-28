@@ -25,6 +25,8 @@ if(!f)$$('a[href="#nop"]').forEach(e=>e.remove());
 if(f){const hs=f.matches('.hs'),nut=$('button[type=submit]',f),chu=nut.textContent,tep=[];
 const bao=(t,ok)=>{const p=$('.hl',f);p.textContent=t;p.classList.toggle('ok',!!ok)};
 const goi=()=>$('.cuoi .hot').textContent;
+// gui xong: hop thong bao giua man hinh, cau dau lam tieu de. Loi thi van bao ngay tren nut de sua
+const hopXong=s=>{const m=/^(.*?)[.!]\s+(.+)$/s.exec(s),h=D.createElement('dialog'),b=D.createElement('button');h.className='xong';h.setAttribute('aria-labelledby','xong-t');h.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg><h2 id="xong-t"></h2><p></p>';$('h2',h).textContent=m?m[1]:s;m?$('p',h).textContent=m[2]:$('p',h).remove();b.type='button';b.className='nut vien';b.textContent='Đóng';b.onclick=()=>h.close();h.append(b);h.onclick=e=>{if(e.target===h)h.close()};h.onclose=()=>h.remove();D.body.append(h);h.showModal()};
 if(hs){const o=$('.tha',f),i=$('input',o),ds=$('.tep',f),MB=n=>n<1e5?Math.ceil(n/1024)+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB';
 const ve=()=>ds.replaceChildren(...tep.map((x,k)=>{const l=D.createElement('li'),b=D.createElement('span'),m=D.createElement('small'),c=D.createElement('button');b.textContent=x.name;m.textContent=MB(x.size);c.type='button';c.textContent='Xóa';c.setAttribute('aria-label','Xóa '+x.name);c.onclick=()=>{tep.splice(k,1);bao('');ve();i.focus()};l.append(b,m,c);return l}));
 i.onchange=()=>{let e='';for(const x of i.files){if(tep.some(y=>y.name===x.name&&y.size===x.size))continue;
@@ -44,9 +46,9 @@ if(!f.dataset.gui){bao('Đây là bản xem thử, '+(hs?'hồ sơ':'lời nhắ
 nut.disabled=true;nut.textContent='Đang gửi...';bao('');
 try{const d=new FormData(f);let body;
 if(hs)body=JSON.stringify({...Object.fromEntries(['web','ten','sdt','email','vt'].map(k=>[k,d.get(k)||''])),tep:await Promise.all(tep.map(doc))});
-else{d.set('nhan',(d.get('nhan')+'\n\n(Khách gửi từ trang axavn.com)').trim());body=new URLSearchParams(d)}
+else{d.set('nguon','axavn.com');d.set('nhan',(d.get('nhan')+'\n\n(Khách gửi từ trang axavn.com)').trim());body=new URLSearchParams(d)}
 const r=await fetch(f.dataset.gui,{method:'POST',body,signal:AbortSignal.timeout(hs?120000:25000)});if(!(await r.json()).ok)throw 0;
-f.reset();bao(f.dataset.xong,1)}
+f.reset();hopXong(f.dataset.xong)}
 catch{bao(hs?'Chưa gửi được. Bạn thử lại, hoặc gửi qua email '+$('.nop a[href^=mailto]').textContent+'.':'Chưa gửi được. Quý vị thử lại, hoặc gọi '+goi()+'.')}
 nut.disabled=false;nut.textContent=chu}}
 // dien thoai: phan dai hon man hinh co them diem dung o cuoi (.cao), vuot nhanh khong bo sot noi dung
