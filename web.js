@@ -76,6 +76,9 @@ hop=el('dialog',{className:'tk','aria-label':'Tìm kiếm'},el('form',{onsubmit(
 hop.onclick=e=>{if(e.target===hop||e.target.closest('.kq a'))hop.close()};hop.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();hop.close();return}if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;const l=[o,...$$('.kq a,.kq button',hop)],i=l.indexOf(D.activeElement)+(e.key==='ArrowDown'?1:-1);e.preventDefault();l[Math.max(0,Math.min(l.length-1,i))].focus()};D.body.append(hop)}
 hop.showModal();o.select();ve();nap().catch(()=>{})};
 $('header details').before(el('button',{type:'button',className:'tim','aria-label':'Tìm kiếm',title:'Tìm kiếm',onclick:mo},kinh()));const ho=$('header .ho');if(ho)ho.before($('header .tim'))}
+// Thanh Goi, Zalo o day man hinh dien thoai: so lay tu chan trang. An khi con o man dau, khi thay form hoac chan trang (da co san cach lien he)
+{const h=$('.cuoi .hot'),z=$('.mxh a[aria-label=Zalo]');if(h&&'IntersectionObserver'in window){const l=(c,u,t)=>{const a=D.createElement('a');a.className='nut'+c;a.href=u;a.textContent=t;return a},t=D.createElement('nav');t.className='goi';t.setAttribute('aria-label','Liên hệ nhanh');t.append(l('',h.href,'Gọi '+h.textContent));if(z)t.append(l(' vien',z.href,'Nhắn Zalo'));t.inert=true;D.body.append(t);
+const thay=new Set,xet=()=>{const m=scrollY>innerHeight*.35&&!thay.size;t.classList.toggle('mo',m);t.inert=!m},o=new IntersectionObserver(l=>{l.forEach(e=>thay[e.isIntersecting?'add':'delete'](e.target));xet()},{rootMargin:'0px 0px -60px 0px'});$$('.cuoi,form.hn').forEach(e=>o.observe(e));addEventListener('scroll',xet,{passive:true})}}
 // dem luot xem, chi chay tren trang that
 if(/^(www\.)?axavn\.com$/.test(location.hostname)){const L=window.dataLayer=window.dataLayer||[];function gtag(){L.push(arguments)}
 gtag('js',new Date);gtag('config','G-ZJMD0Z75XW',{allow_google_signals:false,allow_ad_personalization_signals:false});
