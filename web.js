@@ -45,7 +45,7 @@ if(loi){bao(loi[1]);loi[0].focus();return}
 if(!f.dataset.gui){bao('Đây là bản xem thử, '+(hs?'hồ sơ':'lời nhắn')+' chưa được gửi đi.',1);return}
 nut.disabled=true;nut.textContent='Đang gửi...';bao('');
 try{const d=new FormData(f);let body;
-if(hs)body=JSON.stringify({...Object.fromEntries(['web','ten','sdt','email','vt'].map(k=>[k,d.get(k)||''])),tep:await Promise.all(tep.map(doc))});
+if(hs)body=JSON.stringify({...Object.fromEntries(['web','ten','sdt','email','vt','gt'].map(k=>[k,d.get(k)||''])),tep:await Promise.all(tep.map(doc))});
 else{d.set('nguon','axavn.com');d.set('nhan',(d.get('nhan')+'\n\n(Khách gửi từ trang axavn.com)').trim());body=new URLSearchParams(d)}
 const r=await fetch(f.dataset.gui,{method:'POST',body,signal:AbortSignal.timeout(hs?120000:25000)});if(!(await r.json()).ok)throw 0;
 f.reset();hopXong(f.dataset.xong)}
