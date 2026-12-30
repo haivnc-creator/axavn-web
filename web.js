@@ -22,7 +22,7 @@ const hnay=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});
 if($('.het')&&!$('.dot'))$('.het').hidden=false;
 const f=$('form.hn');
 if(!f)$$('a[href="#nop"]').forEach(e=>e.remove());
-if(f){const hs=f.matches('.hs'),nut=$('button[type=submit]',f),chu=nut.textContent,tep=[];
+if(f){const hs=f.matches('.hs'),dt=f.matches('.ht'),qv=hs&&!dt?'bạn':'Quý vị',Qv=hs&&!dt?'Bạn':'Quý vị',nut=$('button[type=submit]',f),chu=nut.textContent,tep=[];
 const bao=(t,ok)=>{const p=$('.hl',f);p.textContent=t;p.classList.toggle('ok',!!ok)};
 const goi=()=>$('.cuoi .hot').textContent;
 // gui xong: hop thong bao giua man hinh, cau dau lam tieu de. Loi thi van bao ngay tren nut de sua
@@ -38,18 +38,18 @@ for(const n of ['dragover','drop'])addEventListener(n,e=>{o.classList.toggle('ke
 i.ondragleave=()=>o.classList.remove('keo')}
 const doc=x=>new Promise((ok,loi)=>{const r=new FileReader;r.onload=()=>ok({ten:x.name,b64:r.result.split(',')[1]});r.onerror=loi;r.readAsDataURL(x)});
 f.onsubmit=async e=>{e.preventDefault();const s=f.sdt.value.replace(/\D/g,''),
-loi=!f.ten.value.trim()?[f.ten,hs?'Bạn vui lòng cho biết họ tên.':'Quý vị vui lòng cho biết họ tên.']:!/^(0|84)\d{8,10}$/.test(s)?[f.sdt,'Số điện thoại chưa đúng, '+(hs?'bạn':'Quý vị')+' kiểm tra lại giúp.']
-:hs&&f.email.value&&!f.email.checkValidity()?[f.email,'Email chưa đúng, bạn kiểm tra lại giúp.']:hs&&!f.vt.value?[f.vt[0],'Bạn vui lòng chọn vị trí ứng tuyển.']:hs&&!tep.length?[$('#tep'),'Bạn vui lòng thêm hồ sơ.']:null;
-for(const i of [f.ten,f.sdt,f.email])i?.toggleAttribute('aria-invalid',i===loi?.[0]);
+loi=dt&&!f.donvi.value.trim()?[f.donvi,'Quý vị vui lòng cho biết tên đơn vị.']:!f.ten.value.trim()?[f.ten,Qv+' vui lòng cho biết '+(dt?'người liên hệ.':'họ tên.')]:!/^(0|84)\d{8,10}$/.test(s)?[f.sdt,'Số điện thoại chưa đúng, '+qv+' kiểm tra lại giúp.']
+:hs&&f.email.value&&!f.email.checkValidity()?[f.email,'Email chưa đúng, '+qv+' kiểm tra lại giúp.']:hs&&!f.vt.value?[f.vt[0],Qv+' vui lòng chọn '+(dt?'lĩnh vực hợp tác.':'vị trí ứng tuyển.')]:hs&&!dt&&!tep.length?[$('#tep'),'Bạn vui lòng thêm hồ sơ.']:null;
+for(const i of [f.donvi,f.ten,f.sdt,f.email])i?.toggleAttribute('aria-invalid',i===loi?.[0]);
 if(loi){bao(loi[1]);loi[0].focus();return}
 if(!f.dataset.gui){bao('Đây là bản xem thử, '+(hs?'hồ sơ':'lời nhắn')+' chưa được gửi đi.',1);return}
 nut.disabled=true;nut.textContent='Đang gửi...';bao('');
 try{const d=new FormData(f);let body;
-if(hs)body=JSON.stringify({...Object.fromEntries(['web','ten','sdt','email','vt','gt'].map(k=>[k,d.get(k)||''])),tep:await Promise.all(tep.map(doc))});
+if(hs)body=JSON.stringify({...Object.fromEntries(['web','ten','sdt','email','vt','gt',...dt?['donvi','mst','kv']:[]].map(k=>[k,d.get(k)||''])),...dt&&{kieu:'doi-tac'},tep:await Promise.all(tep.map(doc))});
 else{d.set('nguon','axavn.com');d.set('nhan',(d.get('nhan')+'\n\n(Khách gửi từ trang axavn.com)').trim());body=new URLSearchParams(d)}
 const r=await fetch(f.dataset.gui,{method:'POST',body,signal:AbortSignal.timeout(hs?120000:25000)});if(!(await r.json()).ok)throw 0;
 f.reset();hopXong(f.dataset.xong)}
-catch{bao(hs?'Chưa gửi được. Bạn thử lại, hoặc gửi qua email '+$('.nop a[href^=mailto]').textContent+'.':'Chưa gửi được. Quý vị thử lại, hoặc gọi '+goi()+'.')}
+catch{bao(hs?'Chưa gửi được. '+Qv+' thử lại, hoặc gửi qua email '+(f.dataset.thu||$('.nop a[href^=mailto]').textContent)+'.':'Chưa gửi được. Quý vị thử lại, hoặc gọi '+goi()+'.')}
 nut.disabled=false;nut.textContent=chu}}
 // dien thoai: phan dai hon man hinh co them diem dung o cuoi (.cao), vuot nhanh khong bo sot noi dung
 if(document.documentElement.classList.contains('lat')){const P=[...document.querySelectorAll('main>section')],r=new ResizeObserver(()=>P.forEach(e=>{const n=e.nextElementSibling,t=e.previousElementSibling?.matches('.bia,.tab')?e.offsetTop-66:0;e.classList.toggle('cao',!e.matches('.bia,.dau,.da3')&&!n?.matches('.da3,.so')&&e.offsetHeight+t>screen.height*.98)}));P.forEach(e=>r.observe(e))}
