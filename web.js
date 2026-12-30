@@ -7,7 +7,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){mn.open=false;if(D.activeEle
 const tb=$('.tab [aria-current]');if(tb)tb.parentNode.scrollLeft=tb.offsetLeft-tb.parentNode.offsetLeft-24;
 const da=$('.dau');
 if(da){const hn=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}),xem=new URLSearchParams(location.search).get('xem');   // su kien: dung ngay thi hien, ?xem=ma de xem truoc
-$$('figure[data-k]',da).forEach(f=>{const s=f.dataset,ok=xem?s.k===xem:hn>=s.tu&&hn<=s.den;$$(`[data-k="${s.k}"]`,da).forEach(e=>{if(!ok)e.remove();else if(!e.matches('.loi'))e.hidden=false})});
+$$('template[data-s]',da).forEach(t=>{const s=t.dataset;(xem?s.s===xem:hn>=s.tu&&hn<=s.den)?t.replaceWith(t.content):t.remove()});
 const A=$$('figure',da),T=$$('.tct>*',da),V=$$('.vach button',da),tinh=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,h,x0;
 const sang=n=>{k=(n+A.length)%A.length;[A,T,V].forEach(l=>l.forEach((e,i)=>e.classList.toggle('nay',i===k)));const s=A[k].dataset;da.classList.toggle('sukien',!!s.k);da.classList.toggle('poster','poster' in s);da.classList.toggle('mau',!!s.phu);for(const v of ['phu','dai'])s[v]?da.style.setProperty('--'+v,s[v]):da.style.removeProperty('--'+v);$$('.loi.sk',da).forEach(e=>e.hidden=e.dataset.k!==s.k);hen()},hen=()=>{clearTimeout(h);if(!tinh&&!D.hidden)h=setTimeout(()=>sang(k+1),6000)};
 V.forEach((b,i)=>b.onclick=()=>sang(i));D.addEventListener('visibilitychange',hen);
