@@ -19,7 +19,7 @@ nut.forEach(b=>b.onclick=()=>loc(b.dataset.n));
 if(nut.length){const h=()=>{const m=/^#n(\d)$/.exec(location.hash);if(m)loc(m[1])};h();addEventListener('hashchange',h)}
 // dot tuyen dung het han nop thi tu an
 const hnay=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});$$('[data-han]').forEach(e=>{if(hnay>e.dataset.han)e.remove()});
-if($('.het')&&!$('.dot'))$('.het').hidden=false;
+{const h=$('.het');if(h&&!$('.dot'))h.content?h.replaceWith(h.content):h.hidden=false}
 const f=$('form.hn');
 if(!f)$$('a[href="#nop"]').forEach(e=>e.remove());
 if(f){const hs=f.matches('.hs'),dt=f.matches('.ht'),qv=hs&&!dt?'bạn':'Quý vị',Qv=hs&&!dt?'Bạn':'Quý vị',nut=$('button[type=submit]',f),chu=nut.textContent,tep=[];
