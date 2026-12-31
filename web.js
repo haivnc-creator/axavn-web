@@ -20,6 +20,8 @@ if(nut.length){const h=()=>{const m=/^#n(\d)$/.exec(location.hash);if(m)loc(m[1]
 // dot tuyen dung het han nop thi tu an
 const hnay=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});$$('[data-han]').forEach(e=>{if(hnay>e.dataset.han)e.remove()});
 {const h=$('.het');if(h&&!$('.dot'))h.content?h.replaceWith(h.content):h.hidden=false}
+// video: bam vao anh bia moi nap trinh phat YouTube
+$$('.phim a').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const i=D.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0&playsinline=1';i.title=a.getAttribute('aria-label');i.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';a.replaceWith(i);i.focus()}));
 const f=$('form.hn');
 if(!f)$$('a[href="#nop"]').forEach(e=>e.remove());
 if(f){const hs=f.matches('.hs'),dt=f.matches('.ht'),qv=hs&&!dt?'bạn':'Quý vị',Qv=hs&&!dt?'Bạn':'Quý vị',nut=$('button[type=submit]',f),chu=nut.textContent,tep=[];
