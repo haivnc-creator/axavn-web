@@ -1,7 +1,7 @@
 // Menu dien thoai, loc cong trinh, form lien he.
 const D=document,$=(s,g=D)=>g.querySelector(s),$$=(s,g=D)=>[...g.querySelectorAll(s)];
 D.documentElement.classList.add('js');
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ra');o.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});const ng=D.documentElement.classList.contains('lat')&&innerWidth<=600;$$('main section:not(.dau,.bia,.dct)>*'+(ng?'':',.luoi>*')).forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.9){e.classList.add('an');o.observe(e)}})}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ra');o.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});const ng=D.documentElement.classList.contains('lat')&&innerWidth<=600;$$('main section:not(.dau,.bia,.dct,.kp)>*'+(ng?'':',.luoi>*')).forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.9){e.classList.add('an');o.observe(e)}})}
 const mn=$('header details');mn.addEventListener('click',e=>{if(e.target===mn||e.target.closest('a'))mn.open=false});mn.addEventListener('toggle',()=>D.body.classList.toggle('mo',mn.open));
 addEventListener('keydown',e=>{if(e.key==='Escape'){mn.open=false;if(D.activeElement.closest('header nav'))D.activeElement.blur()}});
 const tb=$('.tab [aria-current]');if(tb)tb.parentNode.scrollLeft=tb.offsetLeft-tb.parentNode.offsetLeft-24;
