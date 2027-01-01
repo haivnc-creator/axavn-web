@@ -15,6 +15,7 @@ const sang=async(n,dau)=>{const i=k=(n+A.length)%A.length;clearTimeout(h);clearT
 V.forEach((b,i)=>b.onclick=()=>sang(i));D.addEventListener('visibilitychange',hen);
 const g=$('.trinh',da);['pointerenter','focusin'].forEach(e=>g.addEventListener(e,()=>clearTimeout(h)));['pointerleave','focusout'].forEach(e=>g.addEventListener(e,hen));
 da.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});da.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)sang(k+(d<0?1:-1))},{passive:true});sang(0,true)}
+const cl=$('.cl');if(cl){addEventListener('click',e=>{if(!cl.contains(e.target))cl.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&cl.open){cl.open=false;$('summary',cl).focus()}})}
 const nut=$$('.loc button');
 function loc(n){nut.forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));$$('.luoi .ct').forEach(c=>c.hidden=n!==''&&c.dataset.n!==n)}
 nut.forEach(b=>b.onclick=()=>loc(b.dataset.n));
