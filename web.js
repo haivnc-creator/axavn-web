@@ -8,11 +8,13 @@ const tb=$('.tab [aria-current]');if(tb)tb.parentNode.scrollLeft=tb.offsetLeft-t
 const da=$('.dau');
 if(da){const hn=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}),xem=new URLSearchParams(location.search).get('xem');   // su kien: dung ngay thi hien, ?xem=ma de xem truoc
 $$('template[data-s]',da).forEach(t=>{const s=t.dataset;(xem?s.s===xem:hn>=s.tu&&hn<=s.den)?t.replaceWith(t.content):t.remove()});
-const A=$$('figure',da),T=$$('.tct>*',da),V=$$('.vach button',da),tinh=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,h,x0;
-const sang=n=>{k=(n+A.length)%A.length;[A,T,V].forEach(l=>l.forEach((e,i)=>e.classList.toggle('nay',i===k)));const s=A[k].dataset;da.classList.toggle('sukien',!!s.k);da.classList.toggle('poster','poster' in s);da.classList.toggle('mau',!!s.phu);for(const v of ['phu','dai'])s[v]?da.style.setProperty('--'+v,s[v]):da.style.removeProperty('--'+v);$$('.loi.sk',da).forEach(e=>e.hidden=e.dataset.k!==s.k);hen()},hen=()=>{clearTimeout(h);if(!tinh&&!D.hidden)h=setTimeout(()=>sang(k+1),6000)};
+const A=$$('figure',da),T=$$('.tct>*',da),V=$$('.vach button',da),tinh=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,h,g1,x0;
+// chi tai anh dang hien; anh ke tiep tai truoc luc toi luot it giay, anh chua toi luot thi chua tai
+const mo=i=>{const f=A[i],m=$('img',f);f.classList.add('gan');m.loading='eager';return m.complete&&m.naturalWidth?null:Promise.race([m.decode().catch(()=>{}),new Promise(r=>setTimeout(r,2500))])};
+const sang=async(n,dau)=>{const i=k=(n+A.length)%A.length;clearTimeout(h);clearTimeout(g1);if(dau)$('img',A[i]).fetchPriority='high';const c=mo(i);if(!dau&&c){await c;if(i!==k)return}A[i].offsetWidth;[A,T,V].forEach(l=>l.forEach((e,i)=>e.classList.toggle('nay',i===k)));const s=A[k].dataset;da.classList.toggle('sukien',!!s.k);da.classList.toggle('poster','poster' in s);da.classList.toggle('mau',!!s.phu);for(const v of ['phu','dai'])s[v]?da.style.setProperty('--'+v,s[v]):da.style.removeProperty('--'+v);$$('.loi.sk',da).forEach(e=>e.hidden=e.dataset.k!==s.k);hen()},hen=()=>{clearTimeout(h);clearTimeout(g1);if(!tinh&&!D.hidden){g1=setTimeout(()=>mo((k+1)%A.length),2500);h=setTimeout(()=>sang(k+1),6000)}};
 V.forEach((b,i)=>b.onclick=()=>sang(i));D.addEventListener('visibilitychange',hen);
 const g=$('.trinh',da);['pointerenter','focusin'].forEach(e=>g.addEventListener(e,()=>clearTimeout(h)));['pointerleave','focusout'].forEach(e=>g.addEventListener(e,hen));
-da.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});da.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)sang(k+(d<0?1:-1))},{passive:true});sang(0)}
+da.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});da.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)sang(k+(d<0?1:-1))},{passive:true});sang(0,true)}
 const nut=$$('.loc button');
 function loc(n){nut.forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));$$('.luoi .ct').forEach(c=>c.hidden=n!==''&&c.dataset.n!==n)}
 nut.forEach(b=>b.onclick=()=>loc(b.dataset.n));
@@ -20,6 +22,24 @@ if(nut.length){const h=()=>{const m=/^#n(\d)$/.exec(location.hash);if(m)loc(m[1]
 // dot tuyen dung het han nop thi tu an
 const hnay=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});$$('[data-han]').forEach(e=>{if(hnay>e.dataset.han)e.remove()});
 {const h=$('.het');if(h&&!$('.dot'))h.content?h.replaceWith(h.content):h.hidden=false}
+// bam vao anh cong trinh, anh bai viet: mo anh lon, co nut anh truoc, anh sau; phim mui ten, vuot ngang, Esc hoac nut quay lai de dong
+{const L=$$(':is(.to,.doi,.mot,.gal,.bai,.dai,.giua) img').filter(m=>m.closest('figure')&&!m.closest('a,.canh')&&!m.dataset.ma);
+if(L.length){let h,i=0,x0,y0;
+const ve=()=>{const m=L[i],o=D.createElement('img');o.sizes='100vw';o.srcset=m.srcset;o.src=m.src;o.alt=m.alt;o.width=m.getAttribute('width');o.height=m.getAttribute('height');$('img',h).replaceWith(o);$('.ct1',h).textContent=$('figcaption',m.closest('figure'))?.textContent||m.alt;$('.so1',h).textContent=L.length>1?i+1+' / '+L.length:'';
+if(L.length>1)[i+1,i-1].forEach(k=>{const t=L[(k+L.length)%L.length],p=new Image;p.sizes='100vw';p.srcset=t.srcset;p.src=t.src})};
+const di=n=>{if(L.length<2)return;i=(i+n+L.length)%L.length;ve()};
+const nut=(c,t,d)=>`<button type="button" class="${c}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
+const tao=()=>{h=D.createElement('dialog');h.className='xa';h.setAttribute('aria-label','Xem ảnh');
+h.innerHTML='<img alt="">'+(L.length>1?nut('tr','Ảnh trước','M15 5l-7 7 7 7')+nut('sa','Ảnh sau','M9 5l7 7-7 7'):'')+nut('do','Đóng ảnh','M6 6l12 12M18 6L6 18')+'<p aria-live="polite"><span class="ct1"></span><span class="so1"></span></p>';D.body.append(h);
+if(L.length>1){$('.tr',h).onclick=()=>di(-1);$('.sa',h).onclick=()=>di(1)}
+$('.do',h).onclick=()=>h.close();h.onclick=e=>{if(e.target===h)h.close()};
+h.onkeydown=e=>{const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();di(n)}};
+h.ontouchstart=e=>{x0=e.touches.length>1?null:e.touches[0].clientX;y0=e.touches[0].clientY};
+h.ontouchend=e=>{if(x0==null||(window.visualViewport?.scale||1)>1.05)return;const t=e.changedTouches[0],a=t.clientX-x0,b=t.clientY-y0;if(Math.abs(a)>50&&Math.abs(a)>Math.abs(b))di(a<0?1:-1)};
+h.onclose=()=>{D.documentElement.classList.remove('khoa');if(history.state?.xa)history.back();L[i].focus({preventScroll:true});L[i].scrollIntoView({block:'nearest'})};
+addEventListener('popstate',()=>{if(h.open)h.close()})};
+const mo=n=>{if(!h)tao();i=n;ve();history.pushState({xa:1},'');D.documentElement.classList.add('khoa');h.showModal()};
+L.forEach((m,n)=>{m.classList.add('xem');m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-label','Xem ảnh lớn'+(m.alt?': '+m.alt:''));m.onclick=()=>mo(n);m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mo(n)}}})}}
 // video: bam vao anh bia moi nap trinh phat YouTube
 $$('.phim a').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const i=D.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0&playsinline=1';i.title=a.getAttribute('aria-label');i.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';a.replaceWith(i);i.focus()}));
 const f=$('form.hn');
