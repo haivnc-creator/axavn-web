@@ -109,4 +109,6 @@ tinh();
 // thanh gia o day man hinh dien thoai: hien khi con so lon da cuon qua, an khi toi mau gui va chan trang
 const thay=new Set;let qua=false;const d1=$('.kp-d'),xet=()=>{const m=qua&&!thay.size;d1.classList.toggle('mo',m);d1.inert=!m};new IntersectionObserver(l=>{const e=l[0];qua=!e.isIntersecting&&e.boundingClientRect.top<0;xet()}).observe($('.kp .gia'));
 const o2=new IntersectionObserver(l=>{l.forEach(e=>thay[e.isIntersecting?'add':'delete'](e.target));xet()});o2.observe($('#gui-kt'));o2.observe($('.cuoi'));
-$('#gui-kt form').addEventListener('formdata',e=>e.formData.set('nhan',(e.formData.get('nhan').trim()+'\n\n'+THU).trim()))})();
+// dang ky lich lam viec: dia chi, ngay, buoi ghep vao loi nhan, may chu khong phai doi
+const fm=$('#gui-kt form');if(fm.ngay)fm.ngay.min=new Date(Date.now()+252e5).toISOString().slice(0,10);
+fm.addEventListener('formdata',e=>{const d=e.formData,lay=k=>(d.get(k)||'').trim(),ng=lay('ngay').split('-').reverse().join('/'),x=[lay('dat')&&'Khu đất: '+lay('dat'),(ng||lay('buoi'))&&'Lịch làm việc: '+[ng,lay('buoi').toLowerCase()].filter(Boolean).join(', ')].filter(Boolean).join('\n');['dat','ngay','buoi'].forEach(k=>d.delete(k));d.set('nhan',[lay('nhan'),x,THU].filter(Boolean).join('\n\n'))})})();
