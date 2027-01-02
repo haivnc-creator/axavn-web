@@ -7,8 +7,8 @@ khoang=(a,b)=>{a=Math.round(a*100)/100;b=Math.round(b*100)/100;const n=Math.max(
 // bam mot ngoi nha o trang chu (?nha=...) thi mo san kieu nha do
 const MO={'cap-4':[1,1,100],'biet-thu':[2,2,160]}[new URLSearchParams(location.search).get('nha')];if(MO){[chon.kieu,S.st,S.dt]=MO;chon.mai=2}
 const o=(k,i,b)=>`<label><input type="radio" name="k-${k}" value="${i}"${b?' checked':''}>`;
-for(const k in G){const f=$(`[data-k=${k}]`),h=G[k].map((x,i)=>o(k,i,i===chon[k])+(k==='muc'?`<span><b>${x[0]}<i>${khoang(x[1],x[2])} tr/m²</i></b><small>${sach(x[3])}</small></span>`:`<span>${x[0]}</span>`)+'</label>').join('');
- if(k==='muc')f.innerHTML=h;else f.insertAdjacentHTML('beforeend',`<div class="doan1" role="group" aria-label="${f.textContent}">${h}</div>`);
+for(const k in G){const f=$(`[data-k=${k}]`),h=G[k].map((x,i)=>o(k,i,i===chon[k])+(k==='muc'?`<span><b>${x[0]}</b><i>${khoang(x[1],x[2])} tr/m²</i></span>`:`<span>${x[0]}</span>`)+'</label>').join('');
+ if(k==='muc'){f.innerHTML=h;f.insertAdjacentHTML('afterend','<p class="loi1"></p>')}else f.insertAdjacentHTML('beforeend',`<div class="doan1" role="group" aria-label="${f.textContent}">${h}</div>`);
  f.addEventListener('change',e=>{chon[k]=+e.target.value;if(k==='kieu'){const n=chon.kieu===1?1:S.st===1?2:S.st;tang(n)}tinh()})}
 $('[data-k=st]').insertAdjacentHTML('beforeend','<div class="nac" role="group" aria-label="Số tầng">'+[1,2,3,4,5,6,7].map(i=>o('st',i,i===S.st)+`<span>${i}</span></label>`).join('')+'</div>');$('[data-k=st]').onchange=e=>{S.st=+e.target.value;if(chon.kieu===1&&S.st>1){chon.kieu=0;$('[name=k-kieu][value="0"]').checked=true}tinh()};
 function tang(n){S.st=n;$(`[name=k-st][value="${n}"]`).checked=true}
@@ -18,7 +18,7 @@ let THU='';
 function tinh(){const coc=chon.mong===2,{dt:d,st:n,tum,san}=S,hm=chon.ham?d:0,c=k=>G[k][chon[k]],m=c('muc'),h=c('kieu')[1],g1=m[1]*h+c('duong')[1],g2=m[2]*h+c('duong')[1];
 const H=[[n>1?`${n} tầng`:'Tầng 1',d*n,d*n],['Móng '+c('mong')[0].toLowerCase(),d*c('mong')[1]],['Mái '+c('mai')[0].toLowerCase(),d*c('mai')[1]],[c('ham')[0],d*c('ham')[1],hm],['Lửng, tum',tum,tum],['Sân',san*SAN]].map((x,i)=>[x[0],x[1],MAU[i],x[2]]).filter(x=>x[1]),q=H.reduce((s,x)=>s+x[1],0),sanT=d*n+tum+hm,them=Math.round(q-sanT),T=tien(q*g1,q*g2);
 document.querySelectorAll('.kp .tong').forEach(e=>{e.textContent=T});$('#kt-ten').textContent=`${c('kieu')[0]}${chon.kieu===1?'':` ${n} tầng`}, ${vn(sanT)} m² sàn, ${m[0].toLowerCase()}`;
-const ma=['móng',hm&&'hầm','mái',san&&'sân'].filter(Boolean).join(', '),dg=`Đơn giá ${khoang(g1,g2)} triệu/m², cộng ${vn(them)} m² quy đổi cho ${ma}.`;$('#kt-phu').innerHTML=`<b>${vn(sanT)} m² sàn xây dựng</b>${dg}`;$('.coc').hidden=!coc;$('#kt-coc').textContent=coc?GHIC:'';
+const ma=['móng',hm&&'hầm','mái',san&&'sân'].filter(Boolean).join(', '),dg=`Đơn giá ${khoang(g1,g2)} triệu/m², cộng ${vn(them)} m² quy đổi cho ${ma}.`;$('#kt-phu').innerHTML=`<b>${vn(sanT)} m² sàn xây dựng</b>${dg}`;$('.coc').hidden=!coc;$('.loi1').textContent=m[3];$('#kt-coc').textContent=coc?GHIC:'';
 $('.kp .thanh').innerHTML=H.map(x=>`<i style="flex:${x[1]} 0 4px;background:${x[2]}"></i>`).join('');$('#kt-ct').innerHTML=H.map(x=>`<div><dt><i style="background:${x[2]}"></i>${x[0]}${x[3]?`, ${vn(x[3])} m²`:''}</dt><dd>${tien(x[1]*g1,x[1]*g2)}</dd></div>`).join('');
 $('.tom').innerHTML=`${$('#kt-ten').textContent}<b>${T}</b>${coc?sach(GHIC):''}`;ve();
 // gui kem trong thu: cac lua chon va con so khach dang thay
